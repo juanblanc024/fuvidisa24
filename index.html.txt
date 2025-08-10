@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUVIDISA - Fundación Vida Digna y Sana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF9D42;
+            --secondary: #4A90E2;
+            --success: #7ED321;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --white: #FFFFFF;
+            --text-size: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            font-size: var(--text-size);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-icons button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .nav-icons button:hover {
+            transform: scale(1.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--white);
+            color: var(--primary);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body p {
+            margin-bottom: 15px;
+        }
+
+        .card-body ul {
+            margin-left: 20px;
+        }
+
+        .card-body li {
+            margin-bottom: 10px;
+        }
+
+        /* Donation Button */
+        .donation-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .donation-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 157, 66, 0.2);
+        }
+
+        /* Accessibility */
+        .accessibility-controls {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .accessibility-btn {
+            background-color: var(--secondary);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .accessibility-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* High Contrast Mode */
+        body.high-contrast {
+            --primary: #FF9D42;
+            --secondary: #0066CC;
+            --success: #00AA00;
+            --light: #000000;
+            --dark: #FFFFFF;
+            --white: #000000;
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+
+        body.high-contrast .card {
+            background-color: #000000;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+        }
+
+        body.high-contrast .card-header {
+            background-color: #0066CC;
+        }
+
+        body.high-contrast .btn {
+            background-color: #0066CC;
+            color: #FFFFFF;
+        }
+
+        body.high-contrast .donation-btn {
+            background-color: #00AA00;
+        }
+
+        /* Large Text Mode */
+        body.large-text {
+            --text-size: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+            background-color: var(--secondary);
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            padding: 10px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .language-selector button {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .language-selector button:hover {
+            background-color: var(--light);
+            border-radius: 5px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1500;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification .close {
+            margin-left: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://via.placeholder.com/50" alt="FUVIDISA Logo">
+                    <h1>FUVIDISA</h1>
+                </div>
+                <div class="nav-icons">
+                    <button id="languageBtn"><i class="fas fa-globe"></i></button>
+                    <button id="accessibilityBtn"><i class="fas fa-universal-access"></i></button>
+                    <button id="notificationBtn"><i class="fas fa-bell"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Language Selector -->
+    <div class="language-selector" id="languageSelector">
+        <button onclick="changeLanguage('es')">Español</button>
+        <button onclick="changeLanguage('en')">English</button>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationText">Nueva actividad disponible</span>
+        <span class="close" onclick="closeNotification()">&times;</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Fundación Vida Digna y Sana</h2>
+            <p>Apoyando la salud mental, el bienestar jurídico y la participación comunitaria para construir una sociedad más justa y saludable.</p>
+            <div class="hero-buttons">
+                <a href="#salud-mental" class="btn btn-primary">Salud Mental</a>
+                <a href="#modulo-juridico" class="btn btn-secondary">Asesoría Jurídica</a>
+                <a href="#actividades" class="btn">Actividades Sociales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Misión, Visión e Historia -->
+    <section class="section">
+        <div class="container">
+            <div class="section-content">
+                <div class="card">
+                    <div class="card-header">Misión</div>
+                    <div class="card-body">
+                        <p>Promover el bienestar integral de las personas a través de programas de salud mental, apoyo jurídico y actividades sociales que fomenten una vida digna y sana.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Visión</div>
+                    <div class="card-body">
+                        <p>Ser una organización líder en la transformación social, donde todas las personas tengan acceso a herramientas para su desarrollo personal y comunitario.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Historia</div>
+                    <div class="card-body">
+                        <p>FUVIDISA nace en 2010 como respuesta a la creciente necesidad de apoyo en salud mental y jurídico en comunidades vulnerables. Desde entonces, hemos ayudado a miles de personas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulo Salud Mental -->
+    <section class="section" id="salud-mental">
+        <div class="container">
+            <h2 class="section-title">Salud Mental</h2>
+            <div class="tabs">
+                <div class="tab active" onclick="openTab(event, 'depresion')">Depresión</div>
+                <div class="tab" onclick="openTab(event, 'suicidio')">Prevención del Suicidio</div>
+                <div class="tab" onclick="openTab(event, 'spa')">Consumo de SPA</div>
+                <div class="tab" onclick="openTab(event, 'cognitivo')">Déficit Cognitivo</div>
+            </div>
+
+            <div id="depresion" class="tab-content active">
+                <div class="card">
+                    <div class="card-header">Depresión</div>
+                    <div class="card-body">
+                        <p>La depresión es un trastorno del estado de ánimo que causa una persistente sensación de tristeza y pérdida de interés.</p>
+                        <h3>Técnicas de Manejo:</h3>
+                        <ul>
+                            <li>Ejercicios de respiración profunda</li>
+                            <li>Actividad física regular</li>
+                            <li>Establecimiento de rutinas diarias</li>
+                            <li>Práctica de mindfulness</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" onclick="showTest('depresion')">Test de Autoevaluación</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="suicidio" class="tab-content">
+                <div class="card">
+                    <div class="card-header">Prevención del Suicidio</div>
+                    <div class="card-body">
+                        <p>La prevención del suicidio es una prioridad. Si tú o alguien que conoces está en crisis, busca ayuda inmediatamente.</p>
+                        <h3>Líneas de Ayuda:</h3>
+                        <ul>
+                            <li>Línea Nacional de Prevención: 123-456-7890</li>
+                            <li>Chat de Emergencia: Disponible 24/7</li>
+                            <li>Centros de Atención: Ubicados en todo el país</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" onclick="openChat()">Chat de Emergencia</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="spa" class="tab-content">
+                <div class="card">
+                    <div class="card-header">Consumo de SPA</div>
+                    <div class="card-body">
+                        <p>El consumo de sustancias psicoactivas puede tener graves consecuencias para la salud física y mental.</p>
+                        <h3>Información:</h3>
+                        <ul>
+                            <li>Tipos de sustancias y sus efectos</li>
+                            <li>Señales de advertencia</li>
+                            <li>Impacto en la salud</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" onclick="showTest('spa')">Test de Evaluación</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cognitivo" class="tab-content">
+                <div class="card">
+                    <div class="card-header">Déficit Cognitivo</div>
+                    <div class="card-body">
+                        <p>El déficit cognitivo puede afectar la memoria, la atención y otras funciones mentales.</p>
+                        <h3>Ejercicios Interactivos:</h3>
+                        <ul>
+                            <li>Juegos de memoria</li>
+                            <li>Ejercicios de atención</li>
+                            <li>Actividades de resolución de problemas</li>
+                        </ul>
+                        <h3>Consejos para Cuidadores:</h3>
+                        <ul>
+                            <li>Establecer rutinas claras</li>
+                            <li>Fomentar la autonomía</li>
+                            <li>Cuidado personal del cuidador</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Acceder a Ejercicios</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulo Jurídico -->
+    <section class="section" id="modulo-juridico">
+        <div class="container">
+            <h2 class="section-title">Asesoría Jurídica</h2>
+            <div class="card">
+                <div class="card-header">Descripción de Problemas Legales</div>
+                <div class="card-body">
+                    <form id="legalForm">
+                        <div class="form-group">
+                            <label for="name">Nombre Completo:</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico:</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono:</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="case">Descripción del Caso:</label>
+                            <textarea id="case" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="documents">Adjuntar Documentos (PDF, Imágenes):</label>
+                            <input type="file" id="documents" class="form-control" multiple accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Caso</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulo Actividades Sociales -->
+    <section class="section" id="actividades">
+        <div class="container">
+            <h2 class="section-title">Actividades Sociales</h2>
+            <div class="section-content">
+                <div class="card">
+                    <div class="card-header">Galería Multimedia</div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                            <img src="https://via.placeholder.com/150" alt="Actividad 1" style="width: 100%; border-radius: 8px;">
+                            <img src="https://via.placeholder.com/150" alt="Actividad 2" style="width: 100%; border-radius: 8px;">
+                            <img src="https://via.placeholder.com/150" alt="Actividad 3" style="width: 100%; border-radius: 8px;">
+                            <img src="https://via.placeholder.com/150" alt="Actividad 4" style="width: 100%; border-radius: 8px;">
+                            <img src="https://via.placeholder.com/150" alt="Actividad 5" style="width: 100%; border-radius: 8px;">
+                            <img src="https://via.placeholder.com/150" alt="Actividad 6" style="width: 100%; border-radius: 8px;">
+                        </div>
+                        <a href="#" class="btn btn-primary" style="margin-top: 15px;">Ver Galería Completa</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Calendario de Actividades</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>15 Junio:</strong> Taller de Manejo del Estrés</li>
+                            <li><strong>22 Junio:</strong> Charla sobre Derechos Humanos</li>
+                            <li><strong>29 Junio:</strong> Actividad Recreativa Familiar</li>
+                            <li><strong>6 Julio:</strong> Seminario de Salud Mental</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Ver Calendario Completo</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Proponer Actividades</div>
+                    <div class="card-body">
+                        <form id="activityForm">
+                            <div class="form-group">
+                                <label for="activityName">Nombre de la Actividad:</label>
+                                <input type="text" id="activityName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="activityDesc">Descripción:</label>
+                                <textarea id="activityDesc" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="activityDate">Fecha Propuesta:</label>
+                                <input type="date" id="activityDate" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enviar Propuesta</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biblioteca Multimedia -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Biblioteca Multimedia Educativa</h2>
+            <div class="section-content">
+                <div class="card">
+                    <div class="card-header">Videos Educativos</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><a href="#">Técnicas de Relajación (5 min)</a></li>
+                            <li><a href="#">Manejo de Ansiedad (8 min)</a></li>
+                            <li><a href="#">Derechos de los Pacientes (10 min)</a></li>
+                            <li><a href="#">Autocuidado para Cuidadores (12 min)</a></li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Ver Todos los Videos</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Podcasts</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><a href="#">Episodio 1: Entendiendo la Depresión</a></li>
+                            <li><a href="#">Episodio 2: Superando el Duelo</a></li>
+                            <li><a href="#">Episodio 3: Derechos Humanos y Salud</a></li>
+                            <li><a href="#">Episodio 4: Historias de Superación</a></li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Escuchar Todos los Podcasts</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Guías Descargables</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><a href="#">Guía para Pacientes con Depresión (PDF)</a></li>
+                            <li><a href="#">Manual para Cuidadores (PDF)</a></li>
+                            <li><a href="#">Derechos en Salud Mental (PDF)</a></li>
+                            <li><a href="#">Técnicas de Mindfulness (PDF)</a></li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Ver Todas las Guías</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Espacio de Voluntariado -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Espacio de Voluntariado</h2>
+            <div class="card">
+                <div class="card-header">Inscríbete como Voluntario</div>
+                <div class="card-body">
+                    <form id="volunteerForm">
+                        <div class="form-group">
+                            <label for="volName">Nombre Completo:</label>
+                            <input type="text" id="volName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="volEmail">Correo Electrónico:</label>
+                            <input type="email" id="volEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="volPhone">Teléfono:</label>
+                            <input type="tel" id="volPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="volArea">Área de Interés:</label>
+                            <select id="volArea" class="form-control" required>
+                                <option value="">Selecciona un área</option>
+                                <option value="salud">Salud Mental</option>
+                                <option value="juridico">Apoyo Jurídico</option>
+                                <option value="social">Trabajo Social</option>
+                                <option value="eventos">Organización de Eventos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="volAvailability">Disponibilidad:</label>
+                            <textarea id="volAvailability" class="form-control" rows="2" placeholder="Ej: Fines de semana, tardes, etc."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Inscripción</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#salud-mental">Salud Mental</a></li>
+                        <li><a href="#modulo-juridico">Asesoría Jurídica</a></li>
+                        <li><a href="#actividades">Actividades Sociales</a></li>
+                        <li><a href="#">Voluntariado</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Principal 123, Ciudad</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@fuvidisa.org</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Redes Sociales</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Fundación Vida Digna y Sana (FUVIDISA). Todos los derechos reservados.</p>
+                <p><a href="#">Política de Privacidad</a> | <a href="#">Términos de Uso</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Donation Button -->
+    <div class="donation-btn" onclick="openDonationModal()">
+        <i class="fas fa-heart"></i>
+    </div>
+
+    <!-- Accessibility Controls -->
+    <div class="accessibility-controls">
+        <div class="accessibility-btn" onclick="toggleHighContrast()" title="Alto Contraste">
+            <i class="fas fa-adjust"></i>
+        </div>
+        <div class="accessibility-btn" onclick="toggleLargeText()" title="Texto Grande">
+            <i class="fas fa-text-height"></i>
+        </div>
+    </div>
+
+    <!-- Donation Modal -->
+    <div class="modal" id="donationModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDonationModal()">&times;</span>
+            <h2>Apoya a FUVIDISA</h2>
+            <p>Tu donación nos ayuda a continuar con nuestra misión de promover una vida digna y sana para todos.</p>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="https://via.placeholder.com/150" alt="QR Donación" style="max-width: 200px; border: 1px solid #ddd; border-radius: 8px;">
+                <p style="margin-top: 10px;">Escanea el código QR para donar</p>
+            </div>
+            <h3>Métodos de Pago:</h3>
+            <div style="display: flex; justify-content: space-around; margin: 20px 0;">
+                <div style="text-align: center;">
+                    <i class="fab fa-cc-visa" style="font-size: 2rem; color: #1a1f71;"></i>
+                    <p>Tarjeta de Crédito</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-university" style="font-size: 2rem; color: #0033a0;"></i>
+                    <p>Bancolombia</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-mobile-alt" style="font-size: 2rem; color: #8c52ff;"></i>
+                    <p>Nequi</p>
+                </div>
+            </div>
+            <form id="donationForm">
+                <div class="form-group">
+                    <label for="donationAmount">Monto de Donación:</label>
+                    <select id="donationAmount" class="form-control">
+                        <option value="10">$10.000</option>
+                        <option value="25">$25.000</option>
+                        <option value="50">$50.000</option>
+                        <option value="100">$100.000</option>
+                        <option value="other">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="donationName">Nombre (Opcional):</label>
+                    <input type="text" id="donationName" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="donationEmail">Correo (Opcional):</label>
+                    <input type="email" id="donationEmail" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Donar Ahora</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div class="modal" id="testModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeTestModal()">&times;</span>
+            <h2 id="testTitle">Test de Autoevaluación</h2>
+            <div id="testContent">
+                <p>Contenido del test dinámico...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-modal" onclick="closeChatModal()">&times;</span>
+            <h2>Chat de Emergencia</h2>
+            <div style="height: 300px; border: 1px solid #ddd; padding: 15px; margin: 15px 0; overflow-y: auto;">
+                <div style="margin-bottom: 15px;">
+                    <div style="background-color: #f1f1f1; padding: 10px; border-radius: 10px; max-width: 70%; margin-bottom: 10px;">
+                        <p>Hola, soy un voluntario de FUVIDISA. ¿En qué puedo ayudarte hoy?</p>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex;">
+                <input type="text" class="form-control" placeholder="Escribe tu mensaje..." style="flex: 1; margin-right: 10px;">
+                <button class="btn btn-primary">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language Selector
+        document.getElementById('languageBtn').addEventListener('click', function() {
+            const selector = document.getElementById('languageSelector');
+            selector.style.display = selector.style.display === 'block' ? 'none' : 'block';
+        });
+
+        function changeLanguage(lang) {
+            document.getElementById('languageSelector').style.display = 'none';
+            // Aquí implementarías la lógica para cambiar el idioma
+            alert(`Idioma cambiado a: ${lang === 'es' ? 'Español' : 'English'}`);
+        }
+
+        // Notification System
+        document.getElementById('notificationBtn').addEventListener('click', function() {
+            showNotification('Tienes 3 nuevas notificaciones');
+        });
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        function closeNotification() {
+            document.getElementById('notification').classList.remove('show');
+        }
+
+        // Accessibility Controls
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        function toggleLargeText() {
+            document.body.classList.toggle('large-text');
+        }
+
+        // Tab System
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Donation Modal
+        function openDonationModal() {
+            document.getElementById('donationModal').style.display = 'flex';
+        }
+
+        function closeDonationModal() {
+            document.getElementById('donationModal').style.display = 'none';
+        }
+
+        // Test Modal
+        function showTest(type) {
+            const modal = document.getElementById('testModal');
+            const title = document.getElementById('testTitle');
+            const content = document.getElementById('testContent');
+            
+            if (type === 'depresion') {
+                title.textContent = 'Test de Autoevaluación de Depresión (PHQ-9)';
+                content.innerHTML = `
+                    <p>Responde las siguientes preguntas según cómo te has sentido durante las últimas 2 semanas:</p>
+                    <form id="depressionTest">
+                        <div class="form-group">
+                            <label>1. Poco interés o placer en hacer cosas:</label>
+                            <select class="form-control">
+                                <option value="0">Nunca</option>
+                                <option value="1">Varios días</option>
+                                <option value="2">Más de la mitad de los días</option>
+                                <option value="3">Casi todos los días</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>2. Se ha sentido decaído/a, deprimido/a o sin esperanzas:</label>
+                            <select class="form-control">
+                                <option value="0">Nunca</option>
+                                <option value="1">Varios días</option>
+                                <option value="2">Más de la mitad de los días</option>
+                                <option value="3">Casi todos los días</option>
+                            </select>
+                        </div>
+                        <!-- Más preguntas aquí -->
+                        <button type="submit" class="btn btn-primary">Ver Resultados</button>
+                    </form>
+                `;
+            } else if (type === 'spa') {
+                title.textContent = 'Test de Evaluación de Consumo de SPA';
+                content.innerHTML = `
+                    <p>Responde las siguientes preguntas sobre tu consumo de sustancias:</p>
+                    <form id="spaTest">
+                        <div class="form-group">
+                            <label>1. ¿Con qué frecuencia consume alguna sustancia psicoactiva?</label>
+                            <select class="form-control">
+                                <option value="0">Nunca</option>
+                                <option value="1">Mensualmente o menos</option>
+                                <option value="2">De 2 a 4 veces al mes</option>
+                                <option value="3">De 2 a 3 veces por semana</option>
+                                <option value="4">4 o más veces por semana</option>
+                            </select>
+                        </div>
+                        <!-- Más preguntas aquí -->
+                        <button type="submit" class="btn btn-primary">Ver Resultados</button>
+                    </form>
+                `;
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeTestModal() {
+            document.getElementById('testModal').style.display = 'none';
+        }
+
+        // Chat Modal
+        function openChat() {
+            document.getElementById('chatModal').style.display = 'flex';
+        }
+
+        function closeChatModal() {
+            document.getElementById('chatModal').style.display = 'none';
+        }
+
+        // Form Submissions
+        document.getElementById('legalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Tu caso ha sido enviado. Un abogado se pondrá en contacto contigo pronto.');
+            this.reset();
+        });
+
+        document.getElementById('activityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Tu propuesta de actividad ha sido recibida. Gracias por tu participación.');
+            this.reset();
+        });
+
+        document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Tu inscripción como voluntario ha sido recibida. Te contactaremos pronto.');
+            this.reset();
+        });
+
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('¡Gracias por tu donación! Tu apoyo hace la diferencia.');
+            closeDonationModal();
+            this.reset();
+        });
+
+        // Simulate notifications
+        setTimeout(() => {
+            showNotification('Nueva actividad disponible: Taller de Mindfulness este sábado');
+        }, 3000);
+
+        setTimeout(() => {
+            showNotification('Recuerda completar tu test de autoevaluación semanal');
+        }, 10000);
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
